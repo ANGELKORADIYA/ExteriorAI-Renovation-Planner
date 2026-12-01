@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+
+# Env & local secrets
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# Temp & uploads
+backend/uploads/
+backend/outputs/
+backend/spikes/out/
+*.log

@@ -1,0 +1,901 @@
+Delivered-To: koradiyaangel11@gmail.com
+Received: by 2002:a05:674e:92:20b0:113:6d51:67ce with SMTP id ea18-n2csp13093295rbb;
+        Mon, 30 Nov 2026 03:42:19 -0800 (PST)
+X-Received: by 2002:a17:90b:2e4b:b0:3b4:e3e:647 with SMTP id 98e67ed59e1d1-3b41c55f771mr33436653a91.0.1796038939419;
+        Mon, 30 Nov 2026 03:42:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796038939; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TVmqRKYUpuBWYxtLWq4/W7ntxZfaEa0KPSqKFjsyFnz8+NWCDBk34+Hb/inoTVYh2Z
+         8GfmlRIDITCpa0bbR4ZdbRO8dQPbtXw3/qHfSyc37ZxzspxvOnU/cTuB8Di796+8KgZf
+         FjbFWX2d7EAXRC+G0POARte0kPp6GaUxN3X6OKFv8fGfyV9VhCgnfaz7kfo61UOOH4At
+         dZy3zSs/FOn6OGPisqbPupd9NorkIYr13R4DxF9LSr3HdXjZYbA3LXyeHSz+k8qVKQQJ
+         6KyVoNqwdD17tjtrBaFLrxV+hEv+KJJ4OHg7e+hnojiNR2aJVi8lZ3uOnp0OejQIBC+Z
+         LWeQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:date:message-id:content-transfer-encoding:mime-version
+         :subject:cc:to:from:dkim-signature:dkim-signature;
+        bh=ihIInpgm7Wu6H+HeyJdvWvYjdtQanbr9VIQUWbrQH9Y=;
+        fh=3MQI10vDd1aZSlXXzKsoXbxP8THzTwH41vRBPsgPdEk=;
+        b=FdAIUANAFoIQkP65dsbnL+dbs4sZ1zvmau0z3OmDWCobXoR6xYOohzHAUK9Wa+zSay
+         OqrO6raFEP1uPwLFggHt5nys0hZEkNZNRrTqVMK9Bi9bgEE8wVLIUH/ml0HL1DTY86ln
+         O6thFHu4JBg2x/9fQpAd0Eow2BWfY/QvbTkwIO1vvGaSrP0ybiGsJUklAtmFqjLkazeX
+         jR0kL5oZYPM/EuWjcwiPocIRWf5PoGOQo2E6omHq5B8ohshRptYvZW3mtkovcZsvx6Gy
+         Y06oenSpWsrAMjgaK74T4xEJBHsEN60Y4HJG2UZAu1KMVrCrG7R/YYgxVP0ATqKogvMI
+         1V3w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@kekamail.com header.s=hjj5itlbvwf4egsliq725pn4h347h2cc header.b=XMYdjs7e;
+       dkim=pass header.i=@amazonses.com header.s=rlntogby6xsxlfnvyxwnvvhttakdsqto header.b=wWdy8aZ8;
+       spf=pass (google.com: domain of 010901a22c434fba-e0d0b954-6c87-4c7c-ab5d-c464ba8b19ee-000000@no-reply.kekamail.com designates 76.223.152.102 as permitted sender) smtp.mailfrom=010901a22c434fba-e0d0b954-6c87-4c7c-ab5d-c464ba8b19ee-000000@no-reply.kekamail.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=kekamail.com
+Return-Path: <010901a22c434fba-e0d0b954-6c87-4c7c-ab5d-c464ba8b19ee-000000@no-reply.kekamail.com>
+Received: from c152-102.smtp-out.ap-south-1.amazonses.com (c152-102.smtp-out.ap-south-1.amazonses.com. [76.223.152.102])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-cde9bdc2e77si37449160a12.283.2026.11.30.03.42.18
+        for <koradiyaangel11@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 03:42:19 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010901a22c434fba-e0d0b954-6c87-4c7c-ab5d-c464ba8b19ee-000000@no-reply.kekamail.com designates 76.223.152.102 as permitted sender) client-ip=76.223.152.102;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@kekamail.com header.s=hjj5itlbvwf4egsliq725pn4h347h2cc header.b=XMYdjs7e;
+       dkim=pass header.i=@amazonses.com header.s=rlntogby6xsxlfnvyxwnvvhttakdsqto header.b=wWdy8aZ8;
+       spf=pass (google.com: domain of 010901a22c434fba-e0d0b954-6c87-4c7c-ab5d-c464ba8b19ee-000000@no-reply.kekamail.com designates 76.223.152.102 as permitted sender) smtp.mailfrom=010901a22c434fba-e0d0b954-6c87-4c7c-ab5d-c464ba8b19ee-000000@no-reply.kekamail.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=kekamail.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hjj5itlbvwf4egsliq725pn4h347h2cc; d=kekamail.com; t=1796038938;
+	h=From:To:Cc:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=EEE0IbpFWMao5tL8pjAQ6S9Ktkec0krVmZBmnI2tqkU=;
+	b=XMYdjs7eDxUKtF/IbsazXBQP+/lWRQ8ttReJAYpCnF5ibEALAByzfM/ozR4l6oHF
+	T+eOvyBLrmvxikjY7SXRAicGzMsMVECoD3FRvZ7l6sEQyMByuUcuCTMnQOZ1D8PW9Hq
+	RxL96OFuSbE57Hnc4nBME52K7Z6mMcZNmbZN5DQyVdEscWqPzERFkm10PYOLrDDUaRC
+	JRXLwOL0sYJz99whlOl+K68NjzHoaXv8RzhMGxv1F/4I9nPfxAyJnUs0enRqf6l2V0o
+	vgub9hVCI+gmNcfPaXBEO1LlagY9R+TbY88n9FztyABtLyt7zZDydHKomTtPJrbJ0EK
+	ooCS3YpqsQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=rlntogby6xsxlfnvyxwnvvhttakdsqto; d=amazonses.com; t=1796038938;
+	h=From:To:Cc:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=EEE0IbpFWMao5tL8pjAQ6S9Ktkec0krVmZBmnI2tqkU=;
+	b=wWdy8aZ89QOJvmJzJ9W3n/ZhVePn+SY+LBv2VPBKmvUxgAKDRCFZtKfyDRxnuILn
+	XR+Zhf5j82YIYEdxX7XTGpu0nfE0nl/pSS5f3JjxC7nzf1/LXi+1L5wcKuFnrO7XKbO
+	dWzKkMBKKmCN+DyakIKlizyD+Hx1ISEicSYtC/LI=
+From: Keka Hire for E2M SOLUTIONS PRIVATE LIMITED <no-reply@kekamail.com>
+To: Angel Dipakbhai Koradiya <koradiyaangel11@gmail.com>
+Cc: Mona Pawar <monap@e2msolutions.com>
+Subject: Next Step: Assessment Task for the role of Associate AI Engineer at
+ E2M
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010901a22c434fba-e0d0b954-6c87-4c7c-ab5d-c464ba8b19ee-000000@ap-south-1.amazonses.com>
+Date: Mon, 30 Nov 2026 11:42:18 +0000
+Feedback-ID: ::1.ap-south-1.FGEOt4Y7aEjRHoHgiCc2/aJaMLEk4nbwbfCsanK6lnA=:AmazonSES
+X-SES-Outgoing: 2026.11.30-76.223.152.102
+
+<!doctype html>
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office">
+<head>
+    <meta charset=3D"UTF-8">
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1">
+    <link href=3D"https://cdn.keka.com/shared/icons/1.0.16/keka-icons.css" =
+rel=3D"stylesheet" />
+    <title></title>
+    <style type=3D"text/css">
+        p, span {
+            font-size: 13px;
+            font-family: 'Segoe UI';
+            line-height: 20px;
+        }
+
+        p {
+            margin: 0 0 4px 0;
+            padding: 0;
+        }
+
+        h3 span {
+            font-size: 20px;
+            line-height: 125%;
+        }
+
+        ul {
+            margin: 0;
+            font-size: 13px;
+            font-family: 'Segoe UI';
+            line-height: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        img,
+        a img {
+            border: 0;
+            height: auto;
+            outline: none;
+            text-decoration: none;
+        }
+
+        body,
+        #bodyTable,
+        #bodyCell {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        #outlook a {
+            padding: 0;
+        }
+
+        img {
+            -ms-interpolation-mode: bicubic;
+        }
+
+        table {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+
+        .ReadMsgBody {
+            width: 100%;
+        }
+
+        .ExternalClass {
+            width: 100%;
+        }
+
+        p,
+        a,
+        li,
+        td,
+        blockquote {
+            mso-line-height-rule: exactly;
+        }
+
+            a[href^=3Dtel],
+            a[href^=3Dsms] {
+                color: inherit;
+                cursor: default;
+                text-decoration: none;
+            }
+
+        p,
+        a,
+        li,
+        td,
+        body,
+        table,
+        blockquote {
+            -ms-text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .ExternalClass,
+        .ExternalClass p,
+        .ExternalClass td,
+        .ExternalClass div,
+        .ExternalClass span,
+        .ExternalClass font {
+            line-height: 100%;
+        }
+
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        #bodyCell {
+            padding: 10px;
+        }
+
+        .templateContainer {
+            max-width: 600px !important;
+        }
+
+        a.mcnButton {
+            display: block;
+        }
+
+        .mcnTextContent {
+            word-break: break-word;
+        }
+
+            .mcnTextContent img {
+                height: auto !important;
+            }
+
+        .mcnDividerBlock {
+            table-layout: fixed !important;
+        }
+        /*
+        @tab Page
+        @section Background Style
+        @tip Set the background color and top border for your email. You ma=
+y want to choose colors that match your company's branding.
+        */
+
+        body,
+        #bodyTable {
+            /*@editable*/
+            background-color: #f4f4f4;
+        }
+        /*
+        @tab Page
+        @section Background Style
+        @tip Set the background color and top border for your email. You ma=
+y want to choose colors that match your company's branding.
+        */
+
+        #bodyCell {
+            /*@editable*/
+            border-top: 0;
+        }
+        /*
+        @tab Page
+        @section Email Border
+        @tip Set the border for your email.
+        */
+
+        .templateContainer {
+            /*@editable*/
+            border: 0;
+        }
+        /*
+        @tab Page
+        @section Heading 1
+        @tip Set the styling for all first-level headings in your emails. T=
+hese should be the largest of your headings.
+        @style heading 1
+        */
+
+        h1 {
+            /*@editable*/
+            color: #202020;
+            /*@editable*/
+            font-family: 'Segoe UI', Helvetica;
+            /*@editable*/
+            font-size: 26px;
+            /*@editable*/
+            font-style: normal;
+            /*@editable*/
+            font-weight: bold;
+            /*@editable*/
+            line-height: 125%;
+            /*@editable*/
+            letter-spacing: normal;
+            /*@editable*/
+            text-align: left;
+        }
+        /*
+        @tab Page
+        @section Heading 2
+        @tip Set the styling for all second-level headings in your emails.
+        @style heading 2
+        */
+
+        h2 {
+            /*@editable*/
+            color: #202020;
+            /*@editable*/
+            font-family: 'Segoe UI', Helvetica;
+            /*@editable*/
+            font-size: 22px;
+            /*@editable*/
+            font-style: normal;
+            /*@editable*/
+            font-weight: bold;
+            /*@editable*/
+            line-height: 125%;
+            /*@editable*/
+            letter-spacing: normal;
+            /*@editable*/
+            text-align: left;
+        }
+        /*
+        @tab Page
+        @section Heading 3
+        @tip Set the styling for all third-level headings in your emails.
+        @style heading 3
+        */
+
+        h3 {
+            /*@editable*/
+            color: #202020;
+            /*@editable*/
+            font-family: 'Segoe UI', Helvetica;
+            /*@editable*/
+            font-size: 20px;
+            /*@editable*/
+            font-style: normal;
+            /*@editable*/
+            font-weight: bold;
+            /*@editable*/
+            line-height: 125%;
+            /*@editable*/
+            letter-spacing: normal;
+            /*@editable*/
+            text-align: left;
+        }
+        /*
+        @tab Page
+        @section Heading 4
+        @tip Set the styling for all fourth-level headings in your emails. =
+These should be the smallest of your headings.
+        @style heading 4
+        */
+
+        h4 {
+            /*@editable*/
+            color: #202020;
+            /*@editable*/
+            font-family: 'Segoe UI', Helvetica;
+            /*@editable*/
+            font-size: 18px;
+            /*@editable*/
+            font-style: normal;
+            /*@editable*/
+            font-weight: bold;
+            /*@editable*/
+            line-height: 125%;
+            /*@editable*/
+            letter-spacing: normal;
+            /*@editable*/
+            text-align: left;
+        }
+        /*
+        @tab Preheader
+        @section Preheader Style
+        @tip Set the background color and borders for your email's preheade=
+r area.
+        */
+
+        #templatePreheader {
+            /*@editable*/
+            background-color: #ffffff;
+            /*@editable*/
+            border-top: 0;
+            /*@editable*/
+            border-bottom: 0;
+            /*@editable*/
+            padding-top: 9px;
+            /*@editable*/
+            padding-bottom: 9px;
+        }
+            /*
+        @tab Preheader
+        @section Preheader Text
+        @tip Set the styling for your email's preheader text. Choose a size=
+ and color that is easy to read.
+        */
+
+            #templatePreheader .mcnTextContent,
+            #templatePreheader .mcnTextContent p {
+                /*@editable*/
+                color: #656565;
+                /*@editable*/
+                font-family: 'Segoe UI', Helvetica;
+                /*@editable*/
+                font-size: 12px;
+                /*@editable*/
+                line-height: 150%;
+                /*@editable*/
+                text-align: left;
+            }
+                /*
+        @tab Preheader
+        @section Preheader Link
+        @tip Set the styling for your email's preheader links. Choose a col=
+or that helps them stand out from your text.
+        */
+
+                #templatePreheader .mcnTextContent a,
+                #templatePreheader .mcnTextContent p a {
+                    /*@editable*/
+                    color: #656565;
+                    /*@editable*/
+                    font-weight: normal;
+                    /*@editable*/
+                    text-decoration: underline;
+                }
+        /*
+        @tab Header
+        @section Header Style
+        @tip Set the background color and borders for your email's header a=
+rea.
+        */
+
+        #templateHeader {
+            /*@editable*/
+            background-color: #FFFFFF;
+            /*@editable*/
+            border-top: 0;
+            /*@editable*/
+            border-bottom: 0;
+            /*@editable*/
+            padding-top: 9px;
+            /*@editable*/
+            padding-bottom: 0;
+        }
+            /*
+        @tab Header
+        @section Header Text
+        @tip Set the styling for your email's header text. Choose a size an=
+d color that is easy to read.
+        */
+
+            #templateHeader .mcnTextContent,
+            #templateHeader .mcnTextContent p {
+                /*@editable*/
+                color: #202020;
+                /*@editable*/
+                font-family: 'Segoe UI', Helvetica;
+                /*@editable*/
+                font-size: 16px;
+                /*@editable*/
+                line-height: 150%;
+                /*@editable*/
+                text-align: left;
+            }
+                /*
+        @tab Header
+        @section Header Link
+        @tip Set the styling for your email's header links. Choose a color =
+that helps them stand out from your text.
+        */
+
+                #templateHeader .mcnTextContent a,
+                #templateHeader .mcnTextContent p a {
+                    /*@editable*/
+                    color: #2BAADF;
+                    /*@editable*/
+                    font-weight: normal;
+                    /*@editable*/
+                    text-decoration: underline;
+                }
+        /*
+        @tab Body
+        @section Body Style
+        @tip Set the background color and borders for your email's body are=
+a.
+        */
+
+        #templateBody {
+            /*@editable*/
+            background-color: #FFFFFF;
+            /*@editable*/
+            border-top: 0;
+            /*@editable*/
+            border-bottom: 0;
+            /*@editable*/
+            padding-top: 0;
+            /*@editable*/
+            padding-bottom: 9px;
+        }
+            /*
+        @tab Body
+        @section Body Text
+        @tip Set the styling for your email's body text. Choose a size and =
+color that is easy to read.
+        */
+
+            #templateBody .mcnTextContent,
+            #templateBody .mcnTextContent p {
+                /*@editable*/
+                color: #202020;
+                /*@editable*/
+                font-family: 'Segoe UI', Helvetica;
+                /*@editable*/
+                font-size: 13px;
+                /*@editable*/
+                line-height: 150%;
+                /*@editable*/
+                text-align: left;
+            }
+                /*
+        @tab Body
+        @section Body Link
+        @tip Set the styling for your email's body links. Choose a color th=
+at helps them stand out from your text.
+        */
+
+                #templateBody .mcnTextContent a,
+                #templateBody .mcnTextContent p a {
+                    /*@editable*/
+                    color: #2BAADF;
+                    /*@editable*/
+                    font-weight: normal;
+                    /*@editable*/
+                    text-decoration: underline;
+                }
+
+        @media only screen and (min-width:768px) {
+            .templateContainer {
+                width: 600px !important;
+            }
+        }
+
+        @media only screen and (max-width: 480px) {
+            body,
+            table,
+            td,
+            p,
+            a,
+            li,
+            blockquote {
+                -webkit-text-size-adjust: none !important;
+            }
+
+            body {
+                width: 100% !important;
+                min-width: 100% !important;
+            }
+
+            #bodyCell {
+                padding-top: 10px !important;
+            }
+
+            .mcnImage {
+                width: 40px;
+            }
+
+            .mcnCaptionTopContent,
+            .mcnCaptionBottomContent,
+            .mcnTextContentContainer,
+            .mcnBoxedTextContentContainer,
+            .mcnImageGroupContentContainer,
+            .mcnCaptionLeftTextContentContainer,
+            .mcnCaptionRightTextContentContainer,
+            .mcnCaptionLeftImageContentContainer,
+            .mcnCaptionRightImageContentContainer,
+            .mcnImageCardLeftTextContentContainer,
+            .mcnImageCardRightTextContentContainer {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+
+            .mcnBoxedTextContentContainer {
+                min-width: 100% !important;
+            }
+
+            .mcnImageGroupContent {
+                padding: 9px !important;
+            }
+
+            .mcnCaptionLeftContentOuter .mcnTextContent,
+            .mcnCaptionRightContentOuter .mcnTextContent {
+                padding-top: 9px !important;
+            }
+
+            .mcnImageCardTopImageContent,
+            .mcnCaptionBlockInner .mcnCaptionTopContent:last-child .mcnText=
+Content {
+                padding-top: 18px !important;
+            }
+
+            .mcnImageCardBottomImageContent {
+                padding-bottom: 9px !important;
+            }
+
+            .mcnImageGroupBlockInner {
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+            }
+
+            .mcnImageGroupBlockOuter {
+                padding-top: 9px !important;
+                padding-bottom: 9px !important;
+            }
+
+            .mcnTextContent,
+            .mcnBoxedTextContentColumn {
+                padding-right: 18px !important;
+                padding-left: 18px !important;
+            }
+
+            .mcnImageCardLeftImageContent,
+            .mcnImageCardRightImageContent {
+                padding-right: 18px !important;
+                padding-bottom: 0 !important;
+                padding-left: 18px !important;
+            }
+
+            .mcpreview-image-uploader {
+                display: none !important;
+                width: 100% !important;
+            }
+
+            /*
+        @tab Mobile Styles
+        @section Heading 1
+        @tip Make the first-level headings larger in size for better readab=
+ility on small screens.
+        */
+            h1 {
+                /*@editable*/
+                font-size: 22px !important;
+                /*@editable*/
+                line-height: 125% !important;
+            }
+
+            /*
+        @tab Mobile Styles
+        @section Heading 2
+        @tip Make the second-level headings larger in size for better reada=
+bility on small screens.
+        */
+            h2 {
+                /*@editable*/
+                font-size: 20px !important;
+                /*@editable*/
+                line-height: 125% !important;
+            }
+
+            /*
+        @tab Mobile Styles
+        @section Heading 3
+        @tip Make the third-level headings larger in size for better readab=
+ility on small screens.
+        */
+            h3 {
+                /*@editable*/
+                font-size: 18px !important;
+                /*@editable*/
+                line-height: 125% !important;
+            }
+
+                h3 span {
+                    font-size: 18px !important;
+                    line-height: 125% !important;
+                }
+
+            /*
+        @tab Mobile Styles
+        @section Heading 4
+        @tip Make the fourth-level headings larger in size for better reada=
+bility on small screens.
+        */
+            h4 {
+                /*@editable*/
+                font-size: 16px !important;
+                /*@editable*/
+                line-height: 150% !important;
+            }
+
+            /*
+        @tab Mobile Styles
+        @section Boxed Text
+        @tip Make the boxed text larger in size for better readability on s=
+mall screens. We recommend a font size of at least 16px.
+        */
+            .mcnBoxedTextContentContainer .mcnTextContent,
+            .mcnBoxedTextContentContainer .mcnTextContent p,
+            .mcnBoxedTextContentContainer .mcnTextContent span {
+                /*@editable*/
+                font-size: 13px;
+                /*@editable*/
+                line-height: 150% !important;
+            }
+
+            /*
+        @tab Mobile Styles
+        @section Preheader Visibility
+        @tip Set the visibility of the email's preheader on small screens. =
+You can hide it to save space.
+        */
+            #templatePreheader {
+                /*@editable*/
+                display: block !important;
+            }
+
+                /*
+        @tab Mobile Styles
+        @section Preheader Text
+        @tip Make the preheader text larger in size for better readability =
+on small screens.
+        */
+                #templatePreheader .mcnTextContent,
+                #templatePreheader .mcnTextContent p,
+                #templatePreheader .mcnTextContent span {
+                    /*@editable*/
+                    font-size: 13px;
+                    /*@editable*/
+                    line-height: 150% !important;
+                }
+
+            /*
+        @tab Mobile Styles
+        @section Header Text
+        @tip Make the header text larger in size for better readability on =
+small screens.
+        */
+            #templateHeader .mcnTextContent,
+            #templateHeader .mcnTextContent p,
+            #templateHeader .mcnTextContent span {
+                /*@editable*/
+                font-size: 13px;
+                /*@editable*/
+                line-height: 150% !important;
+            }
+
+            /*
+        @tab Mobile Styles
+        @section Body Text
+        @tip Make the body text larger in size for better readability on sm=
+all screens. We recommend a font size of at least 16px.
+        */
+            #templateBody .mcnTextContent,
+            #templateBody .mcnTextContent p,
+            #templateBody .mcnTextContent span {
+                /*@editable*/
+                font-size: 13px;
+                /*@editable*/
+                line-height: 150% !important;
+            }
+
+            #interviewTable {
+                word-break: break-all;
+                border: none;
+                width: 500px;
+            }
+
+                #interviewTable thead td {
+                    border-color: #E4E6E9;
+                    border-style: solid;
+                    border-left: none;
+                    border-right: none;
+                    border-top: none;
+                    padding-top: 10px;
+                    padding-bottom: 10px;
+                }
+
+                    #interviewTable thead td:first-child {
+                        width: 200px;
+                    }
+
+                #interviewTable tbody td {
+                    border: none;
+                    padding-top: 10px;
+                    padding-bottom: 10px;
+                }
+
+            .font-weight-600 {
+                font-weight: 600;
+            }
+    </style>
+</head>
+<body>
+    <center id=3D"TeamsMsgContent">
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" height=3D"0" width=3D"0" id=3D"preheaderTable">
+            <tr>
+                <td>
+                    <span style=3D"display:none"></span>
+                </td>
+            </tr>
+        </table>
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" height=3D"100%" width=3D"100%" id=3D"bodyTable">
+            <tr>
+                <td align=3D"center" valign=3D"top" id=3D"bodyCell">
+                    <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ class=3D"templateContainer" style=3D"border: 1px solid #E4E4E4; width: 100=
+%; max-width: 600px;">
+                        <tr>
+                            <td valign=3D"top" id=3D"templateBody">
+                                <table align=3D"left" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"min-width:100%;" class=
+=3D"mcnTextContentContainer">
+                                    <tbody>
+                                        <tr>
+                                            <td valign=3D"top" class=3D"mcn=
+TextContent" style=3D"padding: 30px 30px 8px 30px;">
+                                                <div id=3D"headerNonUrlSect=
+ion" style=3D"margin-bottom: 20px; border-bottom: 1px solid #C5CBD5; displa=
+y:flex; justify-content:center;">
+                                                    <div style=3D"max-width=
+: 120px; margin: 0 auto;"><img width=3D120 src=3D"https://stkekahireprodcin=
+03.blob.core.windows.net/48c3d662-8e40-4825-94b3-f89f1f490024/careerportal/=
+bfd8813a5e5c4538aba0c24f4a1d11ba.png" alt=3D"E2M SOLUTIONS PRIVATE LIMITED"=
+ /></div>
+                                                </div>
+                                                <div id=3D"messageContent">
+<div style=3D"text-align: justify;">Dear <span class=3D"ql-placeholder-cont=
+ent" data-id=3D"CandidateName" data-label=3D"CandidateName" spellcheck=3D"f=
+alse">=EF=BB=BF<span contenteditable=3D"false">Angel Dipakbhai Koradiya</sp=
+an>=EF=BB=BF</span>,</div><div style=3D"text-align: justify;"><br></div><di=
+v style=3D"text-align: justify;">I hope you are doing well.</div><div style=
+=3D"text-align: justify;"><br></div><div style=3D"text-align: justify;">As =
+discussed, please find below the assessment task for the position of Associ=
+ate AI Engineer.</div><div style=3D"text-align: justify;"><br></div><div st=
+yle=3D"text-align: justify;">Assessment Link:</div><div style=3D"text-align=
+: justify;"><a href=3D"https://docs.google.com/document/d/1H6NjHyaUX4BiWN7f=
+btV3we86C_nwiBgFKBwJAGCcWSY/edit?usp=3Dsharing" rel=3D"noopener noreferrer"=
+ target=3D"_blank">https://docs.google.com/document/d/1H6NjHyaUX4BiWN7fbtV3=
+we86C_nwiBgFKBwJAGCcWSY/edit?usp=3Dsharing</a></div><div style=3D"text-alig=
+n: justify;"><br></div><div style=3D"text-align: justify;"><strong>You are =
+requested to review the document carefully and submit a working prototype b=
+ased on the requirements outlined in the assessment. The prototype may be h=
+osted on any platform of your choice.</strong></div><div style=3D"text-alig=
+n: justify;"><br></div><div style=3D"text-align: justify;"><strong>Kindly i=
+nclude the following as part of your submission:</strong></div><ul style=3D=
+"list-style-type: disc; padding-left: 1.5em; margin-top: 0px; margin-bottom=
+: 0px;"><li style=3D"margin-left: 1.5em;">Live prototype link</li><li style=
+=3D"margin-left: 1.5em;">Relevant access details (if applicable)</li><li st=
+yle=3D"margin-left: 1.5em;">Supporting notes or documentation (if any)</li>=
+</ul><div style=3D"text-align: justify;"><br></div><div style=3D"text-align=
+: justify;"><strong>Submission Deadline:</strong> Within 48 hours from the =
+receipt of this email.</div><div style=3D"text-align: justify;"><br></div><=
+div style=3D"text-align: justify;">Once completed, kindly send your submiss=
+ion to <strong>career@e2msolutions.com</strong> using the below email subje=
+ct line format:</div><div style=3D"text-align: justify;"><br></div><div sty=
+le=3D"text-align: justify;"><strong>Subject Line:</strong></div><div style=
+=3D"text-align: justify;">Candidate Name =E2=80=93 Role Name =E2=80=93 Task=
+ Submission</div><div style=3D"text-align: justify;"><strong>Example:</stro=
+ng></div><div style=3D"text-align: justify;">Zankhan Kukadiya =E2=80=93 Ass=
+ociate AI Engineer =E2=80=93 Task Submission</div><div style=3D"text-align:=
+ justify;"><br></div><div style=3D"text-align: justify;">Should you have an=
+y questions or require any clarification regarding the task, please feel fr=
+ee to reach out.</div><div style=3D"text-align: justify;"><br></div><div st=
+yle=3D"text-align: justify;">We look forward to your submission.</div><div =
+style=3D"text-align: justify;"><br></div><div style=3D"text-align: justify;=
+">Thanks & Regards,</div><div style=3D"text-align: justify;"><span class=3D=
+"ql-placeholder-content" data-id=3D"RecruiterName" data-label=3D"RecruiterN=
+ame" spellcheck=3D"false">=EF=BB=BF<span contenteditable=3D"false">Mona Paw=
+ar</span>=EF=BB=BF</span></div><div style=3D"text-align: justify;"><span cl=
+ass=3D"ql-placeholder-content" data-id=3D"RecruiterMobile" data-label=3D"Re=
+cruiterMobile" spellcheck=3D"false">=EF=BB=BF<span contenteditable=3D"false=
+">9825939264</span>=EF=BB=BF</span></div>                                  =
+              </div>
+                                                <center>
+                                                    <div style=3D"border-to=
+p: 1px solid #C5CBD5; padding-top: 24px; margin-top: 40px; text-align: cent=
+er;" id=3D"socialLinksSection">
+                                                    </div>
+                                                </center>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                    <table id=3D"footerSection" border=3D"0" cellpadding=3D=
+"0" class=3D"templateContainer" cellspacing=3D"0" style=3D"width: 100%; max=
+-width: 600px;">
+                        <tr>
+                            <td class=3D"mcnImageContent" valign=3D"middle"=
+ style=3D"text-align: center; padding-right: 0px; padding-left: 0px; paddin=
+g-top: 15px; padding-bottom: 0;">
+                                <p style=3D"display: inline-flex; font-size=
+: 14px; line-height: 24px; color: #777777; margin: 0 6px 0 0;">Powered by</=
+p>
+                                <img alt=3D"Keka Logo" src=3D"https://cdn.k=
+eka.com/shared/branding/logo/V2/keka-full-44.png" width=3D"50" class=3D"mcn=
+Image" />
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </center>
+</body>
+</html>
