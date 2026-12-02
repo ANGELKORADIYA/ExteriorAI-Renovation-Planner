@@ -707,7 +707,7 @@ export default function HomePage() {
   }, [catalog, activeMatCategory, activeMatTier]);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Top Studio Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -719,7 +719,7 @@ export default function HomePage() {
               <h1 className="text-sm font-bold text-slate-900 sm:text-base">
                 ExteriorAI Renovation Planner
               </h1>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-600">
                 Visualize finishes, measure surfaces & estimate contractor BOQ
               </p>
             </div>
@@ -792,8 +792,8 @@ export default function HomePage() {
                     active
                       ? "bg-orange-600 text-white shadow-xs"
                       : disabled
-                        ? "cursor-not-allowed text-slate-400"
-                        : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                        ? "cursor-not-allowed border border-slate-200 bg-slate-100 text-slate-500"
+                        : "bg-white text-slate-800 border border-slate-200 hover:bg-slate-100"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -846,7 +846,7 @@ export default function HomePage() {
                   value={projectTitle}
                   onChange={(e) => setProjectTitle(e.target.value)}
                   placeholder="Project Name"
-                  className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-800"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-500 focus:border-orange-500 focus:outline-none"
                 />
               </div>
 
@@ -1162,7 +1162,7 @@ export default function HomePage() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-500">
+                      <label className="block text-[11px] font-semibold text-slate-700">
                         Region Name
                       </label>
                       <input
@@ -1176,12 +1176,12 @@ export default function HomePage() {
                           );
                           setRegions(next);
                         }}
-                        className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-500">
+                      <label className="block text-[11px] font-semibold text-slate-700">
                         Structural Category
                       </label>
                       <select
@@ -1200,7 +1200,7 @@ export default function HomePage() {
                             rateOverrides
                           );
                         }}
-                        className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
                       >
                         {Object.entries(REGION_META).map(([k, v]) => (
                           <option key={k} value={k}>
@@ -1212,7 +1212,7 @@ export default function HomePage() {
 
                     {selectedRegion.label === "pillar" && (
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-500">
+                        <label className="block text-[11px] font-semibold text-slate-700">
                           Pillar Wrap Factor (hidden sides multiplier)
                         </label>
                         <select
@@ -1233,7 +1233,7 @@ export default function HomePage() {
                               rateOverrides
                             );
                           }}
-                          className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
+                          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
                         >
                           <option value={1.0}>1.0× (Front face only)</option>
                           <option value={2.5}>2.5× (Standard 3-face wrap)</option>
@@ -1250,12 +1250,12 @@ export default function HomePage() {
                 <div className="font-bold text-slate-900">
                   Optional Scale Calibration (Boost Accuracy)
                 </div>
-                <p className="text-[11px] text-slate-500">{calibration.explanation}</p>
+                <p className="text-[11px] text-slate-600">{calibration.explanation}</p>
                 <div className="grid grid-cols-2 gap-2">
                   <select
                     value={calRegionId}
                     onChange={(e) => setCalRegionId(e.target.value)}
-                    className="col-span-2 rounded-lg border border-slate-200 px-2 py-1.5 text-xs"
+                    className="col-span-2 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-900"
                   >
                     {regions.map((r) => (
                       <option key={r.id} value={r.id}>
@@ -1266,7 +1266,7 @@ export default function HomePage() {
                   <select
                     value={calDimType}
                     onChange={(e) => setCalDimType(e.target.value as "height" | "width")}
-                    className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs"
+                    className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-900"
                   >
                     <option value="width">Known Width</option>
                     <option value="height">Known Height</option>
@@ -1278,9 +1278,9 @@ export default function HomePage() {
                       step={0.5}
                       value={calRealFt}
                       onChange={(e) => setCalRealFt(e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-900"
                     />
-                    <span className="text-slate-500">ft</span>
+                    <span className="font-medium text-slate-700">ft</span>
                   </div>
                 </div>
                 <button
@@ -1442,7 +1442,7 @@ export default function HomePage() {
                   <select
                     value={activeMatTier}
                     onChange={(e) => setActiveMatTier(e.target.value)}
-                    className="rounded border border-slate-200 px-2 py-1 text-[11px]"
+                    className="rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-900"
                   >
                     <option value="all">All Tiers</option>
                     <option value="economy">Economy</option>
