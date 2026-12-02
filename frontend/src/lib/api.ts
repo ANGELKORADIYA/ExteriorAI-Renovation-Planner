@@ -14,11 +14,18 @@ import type {
 export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
 
+function ngrokHeaders(): Record<string, string> {
+  return API_BASE.includes("ngrok")
+    ? { "ngrok-skip-browser-warning": "true" }
+    : {};
+}
+
 async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
+      ...ngrokHeaders(),
       ...(init?.headers || {}),
     },
   });
@@ -41,6 +48,7 @@ export async function analyzeHouseImage(file: File): Promise<AnalyzeResponse> {
   form.append("file", file);
   const res = await fetch(`${API_BASE}/api/analyze`, {
     method: "POST",
+    headers: ngrokHeaders(),
     body: form,
   });
   if (!res.ok) {

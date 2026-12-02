@@ -208,7 +208,7 @@ export default function CostBreakdownPanel({
                             wastage_pct: Math.max(0, Number(e.target.value) || 0),
                           })
                         }
-                        className="w-16 rounded border border-slate-300 px-2 py-1 text-xs font-medium text-slate-900 focus:border-orange-500 focus:outline-none"
+                        className="w-16 rounded border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-900 focus:border-orange-500 focus:outline-none"
                       />
                     </td>
                     <td className="px-3 py-3">
@@ -223,9 +223,9 @@ export default function CostBreakdownPanel({
                             material_rate: Math.max(0, Number(e.target.value) || 0),
                           })
                         }
-                        className="w-20 rounded border border-slate-300 px-2 py-1 text-xs font-medium text-slate-900 focus:border-orange-500 focus:outline-none"
+                        className="w-20 rounded border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-900 focus:border-orange-500 focus:outline-none"
                       />
-                      <span className="ml-1 text-[10px] text-slate-400">/{item.rate_unit}</span>
+                      <span className="ml-1 text-[10px] font-medium text-slate-600">/{item.rate_unit}</span>
                     </td>
                     <td className="px-3 py-3">
                       <input
@@ -239,9 +239,9 @@ export default function CostBreakdownPanel({
                             labor_rate: Math.max(0, Number(e.target.value) || 0),
                           })
                         }
-                        className="w-20 rounded border border-slate-300 px-2 py-1 text-xs font-medium text-slate-900 focus:border-orange-500 focus:outline-none"
+                        className="w-20 rounded border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-900 focus:border-orange-500 focus:outline-none"
                       />
-                      <span className="ml-1 text-[10px] text-slate-400">/{item.rate_unit}</span>
+                      <span className="ml-1 text-[10px] font-medium text-slate-600">/{item.rate_unit}</span>
                     </td>
                     <td className="px-3 py-3 font-bold text-slate-900">
                       {sym}

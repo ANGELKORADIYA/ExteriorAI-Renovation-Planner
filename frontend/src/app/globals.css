@@ -13,28 +13,28 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@layer base {
-  html,
-  body {
-    background-color: #f8fafc;
-    color: #0f172a;
-    font-family: Arial, Helvetica, sans-serif;
-  }
+/* Unlayered guarantees dark-on-light contrast even under OS Dark Mode or browser extensions */
+html,
+body {
+  color-scheme: light !important;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-  input,
-  select,
-  textarea {
-    color: #0f172a;
-    background-color: #ffffff;
-  }
+input:not([type="color"]):not([type="range"]),
+select,
+textarea,
+option {
+  color-scheme: light !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  background-color: #ffffff !important;
+}
 
-  option {
-    color: #0f172a;
-    background-color: #ffffff;
-  }
-
-  ::placeholder {
-    color: #64748b;
-    opacity: 1;
-  }
+input::placeholder,
+textarea::placeholder {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+  opacity: 1 !important;
 }

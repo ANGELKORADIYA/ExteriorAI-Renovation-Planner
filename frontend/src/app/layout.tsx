@@ -13,8 +13,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <html lang="en" className="light" style={{ colorScheme: "light" }}>
+      <head>
+        <meta name="color-scheme" content="light" />
+      </head>
+      <body
+        className="min-h-screen bg-slate-50 text-slate-900 antialiased"
+        style={{ colorScheme: "light", backgroundColor: "#f8fafc", color: "#0f172a" }}
+      >
         {children}
       </body>
     </html>
